@@ -1,39 +1,44 @@
+<div align="center">
+
 # Linux Ops Toolkit
 
-[![CI](https://github.com/Mian-Basam/linux-ops-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Mian-Basam/linux-ops-toolkit/actions)
-![Bash](https://img.shields.io/badge/Bash-5.x-4EAA25?logo=gnubash&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-18%20passing-brightgreen)
-![Level](https://img.shields.io/badge/level-basic-blue)
+### Production-style Bash tools for server health, networking, backups and self-healing
 
-> Production-style **Bash** commands for everyday Linux server
-> administration, scheduled with **systemd timers**, linted with
-> **ShellCheck** and tested with **Bats**.
->
-> **Portfolio level 1 of 5**: the Linux and scripting foundation that the other projects build on.
+[![CI](https://img.shields.io/github/actions/workflow/status/Mian-Basam/linux-ops-toolkit/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Mian-Basam/linux-ops-toolkit/actions)
+![Bash](https://img.shields.io/badge/Bash-5.x-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
+![systemd](https://img.shields.io/badge/systemd-timers-30D475?style=for-the-badge&logo=linux&logoColor=black)
+![Bats](https://img.shields.io/badge/Bats-18_passing-16A34A?style=for-the-badge)
 
----
+<p>Production-style <b>Bash</b> commands for everyday Linux server administration, scheduled with <b>systemd timers</b>, linted with <b>ShellCheck</b> and tested with <b>Bats</b>.  <b>Portfolio level 1 of 5</b>: the Linux and scripting foundation that the other projects build on.</p>
 
-## Table of contents
+[**Features**](#features) &nbsp;•&nbsp; [**Quick Start**](#how-to-run-runsh) &nbsp;•&nbsp; [**Tech Stack**](#tools-and-technologies) &nbsp;•&nbsp; [**Structure**](#file-structure) &nbsp;•&nbsp; [**Testing**](#testing-and-ci)
 
-1. [Introduction](#1-introduction)
-2. [Purpose of the project](#2-purpose-of-the-project)
-3. [Features](#3-features)
-4. [Tools and technologies](#4-tools-and-technologies)
-5. [File structure](#5-file-structure)
-6. [How to run: `run.sh`](#6-how-to-run-runsh)
-7. [Quick start](#7-quick-start)
-8. [Script reference](#8-script-reference)
-9. [Scheduling (systemd timers or cron)](#9-scheduling-systemd-timers-or-cron)
-10. [Alerting](#10-alerting)
-11. [Testing and CI](#11-testing-and-ci)
-12. [Design decisions](#12-design-decisions)
-13. [Skills demonstrated](#13-skills-demonstrated)
-14. [Roadmap](#14-roadmap)
-15. [Further documentation](#15-further-documentation)
+</div>
 
 ---
 
-## 1. Introduction
+<details>
+<summary><b>Table of contents</b></summary>
+
+- [Introduction](#introduction)
+- [Purpose of the project](#purpose-of-the-project)
+- [Features](#features)
+- [Tools and technologies](#tools-and-technologies)
+- [File structure](#file-structure)
+- [How to run: run.sh](#how-to-run-runsh)
+- [Quick start](#quick-start)
+- [Script reference](#script-reference)
+- [Scheduling (systemd timers or cron)](#scheduling-systemd-timers-or-cron)
+- [Alerting](#alerting)
+- [Testing and CI](#testing-and-ci)
+- [Design decisions](#design-decisions)
+- [Skills demonstrated](#skills-demonstrated)
+- [Roadmap](#roadmap)
+- [Further documentation](#further-documentation)
+
+</details>
+
+## Introduction
 
 The **Linux Ops Toolkit** is a set of six command-line tools that a system
 administrator or DevOps engineer uses every day on a Linux server:
@@ -50,7 +55,7 @@ monitoring check, because each one prints a clear report **and** returns
 a meaningful exit code. Failures can be pushed to Slack/Teams through a
 webhook.
 
-## 2. Purpose of the project
+## Purpose of the project
 
 **Problem it solves.** Most server incidents start with the same
 questions: *Is the box overloaded? Is the disk full? Can it reach the
@@ -75,7 +80,7 @@ anyone who wants a small, tested set of ops scripts for their own servers.
 codes, log scanning, scheduled jobs) inside containers, Ansible roles and
 CI/CD pipelines.
 
-## 3. Features
+## Features
 
 | Script | Purpose | Exit codes |
 |---|---|---|
@@ -89,7 +94,7 @@ CI/CD pipelines.
 Shared behaviour (in `lib/common.sh`): timestamped colour logs to stderr,
 `NO_COLOR` support, dependency checks, and webhook alerts.
 
-## 4. Tools and technologies
+## Tools and technologies
 
 ### Required to run
 
@@ -123,7 +128,10 @@ Shared behaviour (in `lib/common.sh`): timestamped colour logs to stderr,
 | Alerting | Webhooks (Slack, Microsoft Teams, Mattermost) |
 | Quality | ShellCheck, Bats, GitHub Actions |
 
-## 5. File structure
+## File structure
+
+<details>
+<summary><b>Show the full file structure</b></summary>
 
 ```
 01-linux-ops-toolkit/
@@ -172,7 +180,9 @@ Shared behaviour (in `lib/common.sh`): timestamped colour logs to stderr,
 └── .github/workflows/ci.yml      # GitHub Actions: ShellCheck + Bats on every push / PR
 ```
 
-## 6. How to run: `run.sh`
+</details>
+
+## How to run: `run.sh`
 
 `run.sh` is the single entry point for this project. It works from any
 directory, checks that the tools it needs are installed, and does not
@@ -198,7 +208,7 @@ need `make`.
 
 From the portfolio root you can also run `./run.sh 01 <command>`.
 
-## 7. Quick start
+## Quick start
 
 ```bash
 git clone https://github.com/Mian-Basam/linux-ops-toolkit.git
@@ -213,7 +223,7 @@ cd linux-ops-toolkit
 After installing, the commands are on your `PATH` without the `.sh`
 suffix (`sysreport`, `netcheck`, `backup`, ...).
 
-## 8. Script reference
+## Script reference
 
 Full option tables are in [docs/SCRIPTS_REFERENCE.md](docs/SCRIPTS_REFERENCE.md).
 Below are typical runs.
@@ -311,7 +321,7 @@ person can investigate.
 sudo ./bin/user_audit.sh      # exits 1 if it finds an extra UID 0 account or empty password
 ```
 
-## 9. Scheduling (systemd timers or cron)
+## Scheduling (systemd timers or cron)
 
 `./run.sh install-timers` (or `sudo ./install.sh --timers`) installs and enables:
 
@@ -325,13 +335,13 @@ Settings live in `/etc/default/ops-toolkit`. A cron version is in
 the comparison and how to debug timers (`systemctl list-timers`,
 `journalctl -u ops-backup`).
 
-## 10. Alerting
+## Alerting
 
 Set `ALERT_WEBHOOK_URL` (Slack, Microsoft Teams, Mattermost or any endpoint
 accepting `{"text": "..."}`) and the scripts post on failures: backup
 errors, watchdog restarts, high 5xx ratio and SSH brute force.
 
-## 11. Testing and CI
+## Testing and CI
 
 ```bash
 ./run.sh lint   # ShellCheck on every script
@@ -343,7 +353,7 @@ real system files. They cover the happy path and the failure paths: tampered
 archives, retention limits, closed ports, restart rate-limits and malicious
 UID 0 accounts. GitHub Actions runs both on every push and pull request.
 
-## 12. Design decisions
+## Design decisions
 
 * **Exit codes are the API.** Every script returns a meaningful status, so it
   can be chained in pipelines, cron, or used as a monitoring check.
@@ -354,7 +364,7 @@ UID 0 accounts. GitHub Actions runs both on every push and pull request.
 * **Testable by design.** File paths (`--passwd`, `--group`) and state dirs
   are overridable so tests can use fixtures.
 
-## 13. Skills demonstrated
+## Skills demonstrated
 
 | Area | Where |
 |---|---|
@@ -366,13 +376,13 @@ UID 0 accounts. GitHub Actions runs both on every push and pull request.
 | Security | SSH brute-force detection, UID 0 and sudo audit |
 | Documentation | this README and `docs/` |
 
-## 14. Roadmap
+## Roadmap
 
 - [ ] Package as a `.deb` with `nfpm`
 - [ ] Push `sysreport --json` to a Prometheus Pushgateway
 - [ ] Remote backups to S3-compatible storage (MinIO)
 
-## 15. Further documentation
+## Further documentation
 
 | Document | Contents |
 |---|---|
@@ -384,3 +394,15 @@ UID 0 accounts. GitHub Actions runs both on every push and pull request.
 ---
 
 **Author:** Basil Ahtisham · [LinkedIn](https://linkedin.com/in/mianbasil) · [GitHub](https://github.com/Mian-Basam)
+
+---
+
+<div align="center">
+
+**Built by [Mian Basam Ahmad](https://github.com/Mian-Basam)** · Software Engineer & Tech Lead
+
+[![Blog](https://img.shields.io/badge/Blog-mian--basam.github.io-222222?style=flat-square&logo=githubpages&logoColor=white)](https://mian-basam.github.io) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mian-basam-ahmad-68b997147/) [![GitHub](https://img.shields.io/badge/GitHub-Mian--Basam-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Mian-Basam)
+
+<sub>If this project helped you, consider giving it a ⭐</sub>
+
+</div>
